@@ -1,0 +1,31 @@
+﻿generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Transaction {
+  id         String   @id @default(cuid())
+  type       String
+  amount     Float
+  category   String
+  note       String?
+  lineUserId String?
+  createdAt  DateTime @default(now())
+
+  @@map("transactions")
+}
+
+model Goal {
+  id          String   @id @default(cuid())
+  totalTarget Float
+  dailyCost   Float
+  deadline    DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("goals")
+}
